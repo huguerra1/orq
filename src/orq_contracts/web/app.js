@@ -54,11 +54,6 @@ try {
   // O chat pode iniciar sem um histórico salvo.
 }
 
-byId("suggest").addEventListener("click", () => {
-  message.value = "/simular";
-  message.focus();
-});
-
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   theme.setAttribute("aria-pressed", String(dark));

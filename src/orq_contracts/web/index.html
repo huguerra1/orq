@@ -25,19 +25,12 @@
         </div>
       </details>
     </aside>
-    <section class="conversation" aria-labelledby="page-title">
-      <header class="chat-header">
-        <h1 id="page-title">Conversa com o ORQ</h1>
-        <span class="mode">Simulação local</span>
-      </header>
-      <p class="chat-intro" id="chat-help">Experimente uma conversa em modo demonstração com <code>/simular</code>. O ORQ mostra avisos da simulação.</p>
+    <section class="conversation" aria-label="Conversa com o ORQ">
       <ol id="messages" class="messages" role="log" aria-label="Histórico da conversa"></ol>
       <form id="run-form" class="composer">
-        <button id="suggest" class="suggest" type="button">Usar <code>/simular</code></button>
-        <label for="message">Mensagem</label>
         <div class="form-controls">
           <input id="message" name="message" type="text" autocomplete="off" maxlength="500"
-                 aria-describedby="chat-help" placeholder="Digite /simular" required>
+                 aria-label="Mensagem" placeholder="Escreva uma mensagem" required>
           <button id="execute" type="submit" disabled>Enviar</button>
         </div>
       </form>
