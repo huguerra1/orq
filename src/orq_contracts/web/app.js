@@ -57,7 +57,7 @@ try {
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   theme.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0b0c" : "#eff6ff";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#eff6ff";
 }
 
 try {
