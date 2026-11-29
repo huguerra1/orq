@@ -88,6 +88,14 @@ python3 -m venv .venv
 
 ---
 
+## Interface local de simulação
+
+Na raiz do checkout, com o ambiente Python preparado conforme a seção anterior, execute `orq web` e abra [a interface local](http://127.0.0.1:8765/). Se a porta estiver ocupada, use `orq web --port 0` e abra a URL exibida no terminal.
+
+Envie **`/simular`** na conversa para experimentar a demonstração. O ORQ confirma o início e o fim por mensagem. O histórico da aba é mantido ao recarregar.
+
+Abra **Configurações** no menu lateral para alternar o tema. O navegador guarda a preferência para esse endereço. A seção [Executar um run simulado](#executar-um-run-simulado) descreve a verificação técnica pela CLI.
+
 ## Exemplo de uso da CLI
 
 A CLI instalada pelo pacote é `orq-contracts` (além do servidor `orq-knowledge-mcp`). Os comandos abaixo utilizam apenas subcomandos, opções e arquivos reais presentes em [`fixtures/v0.1/`](fixtures/v0.1/):

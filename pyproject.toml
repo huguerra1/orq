@@ -34,6 +34,7 @@ orq-knowledge-mcp = "orq_contracts.mcp_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
+"orq_contracts" = ["web/*.html", "web/*.css", "web/*.js"]
 "orq_contracts.memory_store" = ["*.sql"]
 
 [tool.pytest.ini_options]
