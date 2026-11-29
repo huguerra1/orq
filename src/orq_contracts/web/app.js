@@ -1,9 +1,64 @@
 const byId = (id) => document.getElementById(id);
-const workflow = byId("workflow");
+const message = byId("message");
+const messages = byId("messages");
 const execute = byId("execute");
 const taskList = byId("task-list");
 const notice = byId("notice");
 const theme = byId("theme");
+const historyKey = "orq-chat";
+const chat = { entries: [], awaitingResult: false };
+let workflowId;
+
+function renderMessage(entry, incoming = false) {
+  const row = make("li", "message");
+  row.dataset.author = entry.author;
+  if (incoming) row.classList.add("message-incoming");
+  const content = make("p", "", entry.text);
+  if (entry.report) {
+    const link = make("a", "report-link", "Ver relatório atual e SHA-256");
+    link.href = "#report-details";
+    link.addEventListener("click", () => { byId("report-details").open = true; });
+    content.append(link);
+  }
+  row.append(make("span", "message-author", entry.author === "user" ? "Você" : "ORQ · sistema"), content);
+  messages.append(row);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function saveChat() {
+  try {
+    sessionStorage.setItem(historyKey, JSON.stringify(chat));
+  } catch {
+    // O histórico continua disponível enquanto a página estiver aberta.
+  }
+}
+
+function addMessage(author, text, report = false) {
+  const entry = { author, text, report };
+  if (chat.entries.length >= 100) {
+    chat.entries.shift();
+    messages.firstElementChild.remove();
+  }
+  chat.entries.push(entry);
+  renderMessage(entry, true);
+  saveChat();
+}
+
+try {
+  const saved = JSON.parse(sessionStorage.getItem(historyKey));
+  if (Array.isArray(saved?.entries)) {
+    chat.awaitingResult = Boolean(saved.awaitingResult);
+    chat.entries = saved.entries;
+    chat.entries.forEach((entry) => renderMessage(entry));
+  }
+} catch {
+  // O chat pode iniciar sem um histórico salvo.
+}
+
+byId("suggest").addEventListener("click", () => {
+  message.value = "/simular";
+  message.focus();
+});
 
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -123,10 +178,8 @@ function renderMap(tasks, run) {
 
 function render(payload) {
   const run = payload.run;
-  if (workflow.value !== payload.workflow.id) {
-    workflow.replaceChildren(new Option("Referência T1–T5", payload.workflow.id));
-  }
-  workflow.disabled = execute.disabled = Boolean(run?.active);
+  workflowId = payload.workflow.id;
+  execute.disabled = Boolean(run?.active);
   const tasks = payload.workflow.tasks;
   const focusedTask = taskList.contains(document.activeElement) ? document.activeElement.id : "";
   taskList.replaceChildren(...tasks.map((task) => renderTask(task, run?.tasks[task.id])));
@@ -137,6 +190,7 @@ function render(payload) {
 
   const result = run?.result;
   const artifact = result?.artifact;
+  messages.dataset.reportAvailable = String(Boolean(artifact));
   const status = run?.error ? ["Falha na interface", "bad"] :
     run ? states[run.state] || states.unknown : ["Pronto para executar", "neutral"];
   setState(byId("run-status"), status);
@@ -156,6 +210,17 @@ function render(payload) {
   empty.textContent = run?.error || (run && !run.active
     ? "A execução terminou sem publicar o relatório final."
     : "O relatório final aparece aqui quando a execução for concluída.");
+
+  if (chat.awaitingResult && !run?.active) {
+    chat.awaitingResult = false;
+    if (artifact && run.state === "succeeded") {
+      addMessage("system", `Simulação concluída. ${completed} de ${tasks.length} tarefas concluídas.`, true);
+    } else {
+      addMessage("system", run?.error || (run
+        ? "A simulação terminou sem publicar o relatório final. Consulte o painel Resultado."
+        : "O servidor já não tem o estado da última simulação."));
+    }
+  }
 }
 
 function showNotice(message) {
@@ -180,7 +245,7 @@ async function refresh() {
     showNotice("");
     update(await response.json());
   } catch {
-    workflow.disabled = execute.disabled = true;
+    execute.disabled = true;
     showNotice("Aguardando conexão com o servidor local…");
     poll = setTimeout(refresh, 1000);
   } finally {
@@ -191,8 +256,16 @@ async function refresh() {
 byId("run-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (execute.disabled || refreshing) return;
-  const workflowId = workflow.value;
-  workflow.disabled = execute.disabled = true;
+  const text = message.value.trim();
+  if (!text) return;
+  addMessage("user", text);
+  message.value = "";
+  message.focus();
+  if (text !== "/simular") {
+    addMessage("system", "Este protótipo aceita /simular para executar o exemplo T1–T5.");
+    return;
+  }
+  execute.disabled = true;
   showNotice("");
   try {
     const response = await fetch("/api/run", {
@@ -202,12 +275,17 @@ byId("run-form").addEventListener("submit", async (event) => {
     });
     const payload = await response.json();
     if (!response.ok && response.status !== 409) {
-      showNotice(payload.error || "Não foi possível iniciar a simulação.");
-      workflow.disabled = execute.disabled = false;
+      addMessage("system", payload.error || "Não foi possível iniciar a simulação.");
+      execute.disabled = false;
       return;
     }
+    chat.awaitingResult = true;
+    addMessage("system", response.status === 409
+      ? "Já há uma simulação em andamento. Acompanhando T1–T5 no painel."
+      : "Pedido recebido. Acompanhe T1–T5 no painel de execução.");
     update(payload);
   } catch {
+    addMessage("system", "Não foi possível confirmar o envio. Consulte o estado da execução antes de repetir.");
     await refresh();
   }
 });

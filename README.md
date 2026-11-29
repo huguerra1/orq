@@ -92,9 +92,9 @@ python3 -m venv .venv
 
 Na raiz do checkout, com o ambiente Python preparado conforme a seção anterior, execute `orq web` e abra [a interface local](http://127.0.0.1:8765/). Se a porta estiver ocupada, use `orq web --port 0` e abra a URL exibida no terminal.
 
-Selecione **Referência T1–T5** e clique em **Executar**. A tela mostra tarefas, tentativas, avaliação e o relatório JSON de T5 com seu SHA-256. Cada clique após o término abre uma nova execução isolada. A tela mostra a execução mais recente. O servidor remove os diretórios temporários ao encerrar normalmente com **Ctrl+C**.
+Envie **`/simular`** na conversa para executar o exemplo T1–T5. As mensagens do ORQ registram o andamento do simulador. Texto livre e voz estão indisponíveis. O histórico desta aba é mantido ao recarregar. Cada envio válido após o término abre uma nova execução isolada. O servidor remove os diretórios temporários ao encerrar normalmente com **Ctrl+C**.
 
-O mapa mostra as dependências e o estado das tarefas. Selecione um nó para ir às suas tentativas. O botão **Modo escuro** alterna entre os temas e o navegador guarda a preferência para esse endereço.
+O mapa no fundo da conversa mostra as dependências e o estado das tarefas. Selecione um nó para ver suas tentativas ou abra o relatório JSON da execução atual pelo link na mensagem de conclusão. O botão **Modo escuro** alterna entre os temas e o navegador guarda a preferência para esse endereço.
 
 ## Exemplo de uso da CLI
 

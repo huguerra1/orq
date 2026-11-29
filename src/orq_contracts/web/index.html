@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0c">
-  <title>ORQ · Execuções locais</title>
+  <title>ORQ · Conversa local</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -17,39 +17,42 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <h1 id="page-title">Execuções locais</h1>
-        <p>Rode o workflow de referência com o executor simulado e acompanhe a avaliação de cada tentativa.</p>
+  <main class="wrap workspace">
+    <section class="panel conversation" aria-labelledby="page-title">
+      <header class="chat-header">
+        <h1 id="page-title">Conversa com o ORQ</h1>
+        <span class="mode">Simulação local</span>
+      </header>
+      <p class="chat-intro" id="chat-help">Use <code>/simular</code> para rodar o exemplo T1–T5. As mensagens do ORQ registram o andamento do simulador. Texto livre e voz ainda estão indisponíveis.</p>
+      <div class="chat-stage">
+        <section class="topology" aria-labelledby="map-title">
+          <header class="map-header">
+            <h2 id="map-title">Mapa do workflow</h2>
+            <p id="progress" class="progress"></p>
+          </header>
+          <ol id="workflow-map" class="workflow-map"></ol>
+        </section>
+        <ol id="messages" class="messages" role="log" aria-label="Histórico da conversa"></ol>
       </div>
-      <form id="run-form">
-        <label for="workflow">Workflow</label>
+      <form id="run-form" class="composer">
+        <button id="suggest" class="suggest" type="button">Usar <code>/simular</code></button>
+        <label for="message">Mensagem</label>
         <div class="form-controls">
-          <select id="workflow" name="workflow" required disabled>
-            <option value="">Carregando…</option>
-          </select>
-          <button id="execute" type="submit" disabled><span aria-hidden="true">▶</span> Executar</button>
+          <input id="message" name="message" type="text" autocomplete="off" maxlength="500"
+                 aria-describedby="chat-help" placeholder="Digite /simular" required>
+          <button id="execute" type="submit" disabled>Enviar</button>
         </div>
       </form>
-    </section>
-    <p id="notice" class="notice" role="alert" hidden></p>
-
-    <section class="panel topology" aria-labelledby="map-title">
-      <header class="panel-header">
-        <h2 id="map-title">Mapa do workflow</h2>
-        <p id="progress" class="progress"></p>
-      </header>
-      <ol id="workflow-map" class="workflow-map"></ol>
+      <p id="notice" class="notice" role="alert" hidden></p>
+      <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>
     </section>
 
-    <div class="dashboard">
+    <aside class="dashboard" aria-label="Acompanhamento da execução simulada">
       <section class="panel tasks" aria-labelledby="tasks-title">
         <header class="panel-header">
           <h2 id="tasks-title">Tarefas</h2>
         </header>
         <ol id="task-list" class="task-list"></ol>
-        <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>
       </section>
 
       <section class="panel result" aria-labelledby="result-title">
@@ -69,14 +72,14 @@
             <h3>Relatório final</h3>
             <code id="output-id"></code>
           </div>
-          <details>
+          <details id="report-details">
             <summary>Ver JSON e SHA-256</summary>
             <p id="artifact-digest" class="digest"></p>
             <pre id="artifact-content" tabindex="0" aria-label="Conteúdo JSON do relatório"></pre>
           </details>
         </div>
       </section>
-    </div>
+    </aside>
   </main>
 </body>
 </html>
