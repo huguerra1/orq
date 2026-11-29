@@ -88,6 +88,14 @@ python3 -m venv .venv
 
 ---
 
+## Interface local de simulação
+
+Na raiz do checkout, com o ambiente Python preparado conforme a seção anterior, execute `orq web` e abra [a interface local](http://127.0.0.1:8765/). Se a porta estiver ocupada, use `orq web --port 0` e abra a URL exibida no terminal.
+
+Selecione **Referência T1–T5** e clique em **Executar**. A tela mostra tarefas, tentativas, avaliação e o relatório JSON de T5 com seu SHA-256. Cada clique após o término abre uma nova execução isolada. A tela mostra a execução mais recente. O servidor remove os diretórios temporários ao encerrar normalmente com **Ctrl+C**.
+
+O botão **Modo escuro** alterna entre os temas. O navegador guarda a preferência para esse endereço.
+
 ## Exemplo de uso da CLI
 
 A CLI instalada pelo pacote é `orq-contracts` (além do servidor `orq-knowledge-mcp`). Os comandos abaixo utilizam apenas subcomandos, opções e arquivos reais presentes em [`fixtures/v0.1/`](fixtures/v0.1/):

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>ORQ · Execuções locais</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ORQ</span>
+      <button id="theme" class="theme" type="button" aria-pressed="false">Modo escuro</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Execuções locais</h1>
+        <p>Rode o workflow de referência com o executor simulado e acompanhe a avaliação de cada tentativa.</p>
+      </div>
+      <form id="run-form">
+        <label for="workflow">Workflow</label>
+        <div class="form-controls">
+          <select id="workflow" name="workflow" required disabled>
+            <option value="">Carregando…</option>
+          </select>
+          <button id="execute" type="submit" disabled><span aria-hidden="true">▶</span> Executar</button>
+        </div>
+      </form>
+    </section>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <div class="dashboard">
+      <section class="panel tasks" aria-labelledby="tasks-title">
+        <header class="panel-header">
+          <h2 id="tasks-title">Tarefas</h2>
+          <p id="progress" class="progress"></p>
+        </header>
+        <ol id="task-list" class="task-list"></ol>
+        <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>
+      </section>
+
+      <section class="panel result" aria-labelledby="result-title">
+        <header class="panel-header">
+          <h2 id="result-title">Resultado</h2>
+          <span id="run-status" class="state" role="status" data-tone="neutral">Pronto para executar</span>
+        </header>
+        <p id="result-empty" class="empty">O relatório final aparece aqui quando a execução for concluída.</p>
+        <dl id="run-meta" class="facts" hidden>
+          <div><dt>Execução</dt><dd id="run-id"></dd></div>
+          <div><dt>Eventos no journal</dt><dd id="journal-sequence"></dd></div>
+          <div id="run-verdict-row" hidden><dt>Avaliação do workflow</dt><dd id="run-verdict"></dd></div>
+          <div id="journal-digest-row" hidden><dt>SHA-256 do journal</dt><dd id="journal-digest" class="digest"></dd></div>
+        </dl>
+        <div id="artifact" class="artifact" hidden>
+          <div class="artifact-header">
+            <h3>Relatório final</h3>
+            <code id="output-id"></code>
+          </div>
+          <details>
+            <summary>Ver JSON e SHA-256</summary>
+            <p id="artifact-digest" class="digest"></p>
+            <pre id="artifact-content" tabindex="0" aria-label="Conteúdo JSON do relatório"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
