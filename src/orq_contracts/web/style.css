@@ -19,13 +19,13 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101925;
+  --paper: #0b1223;
   --ink: #eef5ff;
   --muted: #b0bdcf;
   --line: #3b4a5d;
-  --white: #222b36;
+  --white: #1a2333;
   --green: #a7d5ff;
-  --hero: #163253;
+  --hero: #101f38;
   --hero-edge: #2b507b;
   --inset: #182230;
   --button: #b9dbff;
@@ -35,12 +35,17 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
+:root[data-theme="dark"] body {
+  background: radial-gradient(ellipse at 80% 5%, #173763 0, transparent 50%),
+    radial-gradient(ellipse at 0% 45%, #18223d 0, transparent 45%), var(--paper);
+  min-height: 100vh;
+}
 button, select { font: inherit; }
 button, select, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #9b572e; outline-offset: 3px; }
 .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
 .topbar { border-bottom: 1px solid var(--line); }
-.brand { min-height: 4.15rem; display: flex; align-items: center; gap: .65rem; font-weight: 800; letter-spacing: .08em; }
+.brand { min-height: 4.15rem; display: flex; align-items: center; gap: .65rem; font: 800 1.12rem ui-monospace, Consolas, monospace; letter-spacing: .13em; }
 .brand-mark { display: flex; align-items: end; gap: .19rem; background: #173b61; padding: .46rem; border-radius: .43rem; }
 .brand-mark i { width: .22rem; height: .45rem; background: var(--lime); border-radius: .15rem; }
 .brand-mark i:nth-child(2) { height: .75rem; }
@@ -78,12 +83,37 @@ button:disabled, select:disabled { cursor: default; opacity: .65; }
 
 .dashboard { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.3rem; align-items: start; margin-top: 1.4rem; }
 .panel { background: var(--white); border: 1px solid var(--line); border-radius: 1.05rem; min-width: 0; }
+.topology { margin-top: 1.4rem; overflow: hidden; }
+.workflow-map {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 1.35rem .6rem .95rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--green) 32%, transparent) 1px, transparent 1px) 50% 50% / 19px 19px, var(--inset);
+}
+.map-node { position: relative; display: grid; justify-items: center; gap: .55rem; }
+.map-node[data-linked="true"]::before {
+  content: "›"; position: absolute; top: .28rem; left: -50%; width: 100%; height: 1.1rem;
+  border-bottom: 1px solid var(--green); color: var(--green); text-align: center; line-height: 2.22rem;
+}
+.map-link {
+  z-index: 1; display: grid; place-items: center; width: 2.9rem; aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid var(--green); background: var(--white); color: var(--green);
+  text-decoration: none; font: 700 .88rem ui-monospace, Consolas, monospace;
+}
+.map-link:hover, .map-node[data-tone="active"] .map-link {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent), 0 0 20px color-mix(in srgb, var(--green) 35%, transparent);
+}
+.map-node[data-tone="good"] .map-link { background: var(--button); border-color: var(--button); color: var(--button-text); }
+.map-state { background: var(--inset); color: var(--muted); padding: .1rem .15rem; text-align: center; overflow-wrap: anywhere; font-size: clamp(.65rem, 2vw, .8rem); }
 .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; padding: 1.3rem 1.45rem; border-bottom: 1px solid var(--line); }
 h2 { font-size: 1.24rem; letter-spacing: -.025em; }
 .progress, .empty, dt { color: var(--muted); font-size: .9rem; }
 .empty { padding: 1.4rem; line-height: 1.55; }
 .task-list { list-style: none; padding: .55rem 1.45rem .85rem; margin: 0; }
 .task-list > li { position: relative; padding: .8rem 0 .8rem 2.9rem; min-height: 3.9rem; }
+.task-list > li:focus { outline: 2px solid var(--green); outline-offset: 3px; border-radius: .35rem; }
 .task-list > li + li { border-top: 1px solid var(--line); }
 .task-list > li:not(:last-child)::after { content: ""; position: absolute; top: 2.72rem; bottom: -.75rem; left: 1.05rem; border-left: 1px solid var(--hero-edge); }
 .task-id { position: absolute; z-index: 1; left: 0; top: .82rem; display: grid; place-items: center; width: 2.12rem; height: 2.12rem; border: 1px solid var(--line); border-radius: .55rem; color: var(--green); background: var(--inset); font: 700 .85rem ui-monospace, Consolas, monospace; }

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ec">
+  <meta name="theme-color" content="#0b1223">
   <title>ORQ · Execuções locais</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
@@ -35,11 +35,18 @@
     </section>
     <p id="notice" class="notice" role="alert" hidden></p>
 
+    <section class="panel topology" aria-labelledby="map-title">
+      <header class="panel-header">
+        <h2 id="map-title">Mapa do workflow</h2>
+        <p id="progress" class="progress"></p>
+      </header>
+      <ol id="workflow-map" class="workflow-map"></ol>
+    </section>
+
     <div class="dashboard">
       <section class="panel tasks" aria-labelledby="tasks-title">
         <header class="panel-header">
           <h2 id="tasks-title">Tarefas</h2>
-          <p id="progress" class="progress"></p>
         </header>
         <ol id="task-list" class="task-list"></ol>
         <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>

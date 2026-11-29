@@ -21,7 +21,7 @@ O estado técnico detalhado e o próximo passo ficam em `docs/HANDOFF.md`. Este 
 3. Executor simulado provando o fluxo completo (incrementos 6A–6E)
 4. Especificação da Fase 7 (ADR 0008 Aceita e `docs/phase-7/`): hub de assinaturas pessoais via CLI (Claude Code, Codex, Gemini/agy, Kiro), roteamento ciente de cota, memória por família em Postgres com RLS e experimento 7F (incrementos 7A–7F depois do 6E na main)
 5. ~~Exemplo reproduzível no README (`orq plan` → `orq route` → execução simulada)~~ *(concluído em 2026-11-17)*
-6. Interface local de simulação T1–T5 implementada e verificada via HTTP. Revisão da fatia pendente.
+6. Interface local de simulação T1–T5 com mapa das dependências e temas claro e escuro, verificada via HTTP e no Edge. Revisão da fatia pendente.
 
 ## Log
 - 2026-11-28 — Interface `orq web` para executar o exemplo T1–T5 e consultar o resultado. Temas claro e escuro com preferência local. Quatro testes focados passaram. No Edge, 5 de 5 tarefas concluídas, retry de T3 e relatório final com 153 eventos no journal. Próximo passo da interface: revisão.

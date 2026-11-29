@@ -12,9 +12,9 @@ function setTheme(dark) {
 }
 
 try {
-  setTheme(localStorage.getItem("orq-theme") === "dark");
+  setTheme(localStorage.getItem("orq-theme") !== "light");
 } catch {
-  setTheme(false);
+  setTheme(true);
 }
 
 theme.addEventListener("click", () => {
@@ -69,6 +69,8 @@ function make(tag, className, text) {
 
 function renderTask(task, current) {
   const row = make("li");
+  row.id = `task-${task.id}`;
+  row.tabIndex = -1;
   const id = make("span", "task-id", task.id);
   const head = make("div", "task-head");
   const title = make("h3", "", taskNames[task.id] || `Processar a saída de ${task.dependencies.join(", ")}`);
@@ -93,6 +95,32 @@ function renderTask(task, current) {
   return row;
 }
 
+function renderMap(tasks, run) {
+  const map = byId("workflow-map");
+  if (!map.children.length) {
+    for (const [index, task] of tasks.entries()) {
+      const node = make("li", "map-node");
+      const link = make("a", "map-link", task.id);
+      link.href = `#task-${task.id}`;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        byId(`task-${task.id}`).focus();
+      });
+      node.dataset.linked = String(task.dependencies.includes(tasks[index - 1]?.id));
+      node.append(link, make("span", "map-state"));
+      map.append(node);
+    }
+  }
+  for (const [index, task] of tasks.entries()) {
+    const node = map.children[index];
+    const [label, tone] = states[run?.tasks[task.id]?.state] || states.pending;
+    node.dataset.tone = tone;
+    node.lastElementChild.textContent = label;
+    const dependency = task.dependencies.length ? `, depende de ${task.dependencies.join(", ")}` : "";
+    node.firstElementChild.setAttribute("aria-label", `${task.id}, ${label}${dependency}`);
+  }
+}
+
 function render(payload) {
   const run = payload.run;
   if (workflow.value !== payload.workflow.id) {
@@ -100,7 +128,10 @@ function render(payload) {
   }
   workflow.disabled = execute.disabled = Boolean(run?.active);
   const tasks = payload.workflow.tasks;
+  const focusedTask = taskList.contains(document.activeElement) ? document.activeElement.id : "";
   taskList.replaceChildren(...tasks.map((task) => renderTask(task, run?.tasks[task.id])));
+  if (focusedTask) byId(focusedTask)?.focus({ preventScroll: true });
+  renderMap(tasks, run);
   const completed = Object.values(run?.tasks || {}).filter((task) => task.state === "succeeded").length;
   byId("progress").textContent = `${completed} de ${tasks.length} concluídas`;
 

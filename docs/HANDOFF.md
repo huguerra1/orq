@@ -82,7 +82,7 @@ Papéis previstos incluem orchestrator, software_architect, backend_engineer, fr
 
 ## Próximo passo concreto
 
-Revisar o protótipo com o dono. O teste no Edge confirmou os dois temas, a persistência do tema escuro após recarregar, cinco tarefas concluídas, os dois vereditos de T3 e o relatório final com 153 eventos no journal.
+Revisar o protótipo com o dono. O Edge confirmou os dois temas, a preferência após recarregar, o mapa com dependências do workflow e cinco tarefas concluídas, com dois vereditos em T3 e 153 eventos no journal. A primeira suíte integral no worktree teve 1708 aprovados e 72 ignorados. Um teste falhou também no teardown ao rejeitar caminhos temporários sob `.codex`.
 
 A especificação da Fase 6 foi aceita em 2026-11-10 ([ADR 0007](adr/0007-phase-6-runner-and-simulated-executor.md), "Decisões do dono"; o dono delegou o aceite ao Claude).
 
