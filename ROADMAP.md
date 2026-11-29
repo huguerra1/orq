@@ -21,9 +21,10 @@ O estado técnico detalhado e o próximo passo ficam em `docs/HANDOFF.md`. Este 
 3. Executor simulado provando o fluxo completo (incrementos 6A–6E)
 4. Especificação da Fase 7 (ADR 0008 Aceita e `docs/phase-7/`): hub de assinaturas pessoais via CLI (Claude Code, Codex, Gemini/agy, Kiro), roteamento ciente de cota, memória por família em Postgres com RLS e experimento 7F (incrementos 7A–7F depois do 6E na main)
 5. ~~Exemplo reproduzível no README (`orq plan` → `orq route` → execução simulada)~~ *(concluído em 2026-11-17)*
-6. Interface local de simulação T1–T5 com conversa, mapa integrado e temas claro e escuro. Revisão da fatia pendente.
+6. Interface local do ORQ com conversa de demonstração e configurações de tema no menu lateral. Revisão da fatia pendente.
 
 ## Log
+- 2026-11-28 — Simplificada a tela do ORQ para conversa e configurações. O Edge confirmou a troca de tema e a demonstração desde o envio até a conclusão.
 - 2026-11-28 — Conversa e mapa de tarefas em uma tela contínua com fundo espacial. O Edge confirmou `/simular`, orientação para texto livre, histórico após recarregar e acesso ao JSON pela mensagem de conclusão.
 - 2026-11-28 — Refinado o tema escuro da interface com superfícies neutras e acentos industriais. Dois temas e execução T1–T5 verificados no Edge.
 - 2026-11-28 — Interface `orq web` para executar o exemplo T1–T5 e consultar o resultado. Temas claro e escuro com preferência local. Quatro testes focados passaram. No Edge, 5 de 5 tarefas concluídas, retry de T3 e relatório final com 153 eventos no journal. Próximo passo da interface: revisão.

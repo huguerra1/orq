@@ -82,7 +82,9 @@ Papéis previstos incluem orchestrator, software_architect, backend_engineer, fr
 
 ## Próximo passo concreto
 
-O protótipo passou a abrir pela conversa. `/simular` usa a mesma API do exemplo fixo e o histórico fica na sessão da aba. O mapa acompanha as tarefas reais no fundo da conversa. Para conversa livre, falta ligar mensagens a uma sessão persistente e admitir planos derivados de texto no gate de validação do `WorkflowSpec`. O despacho real depende de admitir os adaptadores após os checks V01–V12 e ligar o executor admitido ao caminho da interface. Voz depende de captura, transcrição e síntese integradas à sessão.
+A prévia atual é um chat com configurações laterais. A demonstração informa início e conclusão em linguagem comum. O runner e a CLI continuam oferecendo as verificações técnicas. A revisão do dono deve focar na experiência da conversa.
+
+O comando `/simular` usa a mesma API do exemplo fixo e o histórico fica na sessão da aba. Para conversa livre, falta ligar mensagens a uma sessão persistente e admitir planos derivados de texto no gate de validação do `WorkflowSpec`. O despacho real depende de admitir os adaptadores após os checks V01–V12 e ligar o executor admitido ao caminho da interface. Voz depende de captura, transcrição e síntese integradas à sessão.
 
 O tema escuro passou a usar preto e cinzas neutros, com azul na ação, verde nas conclusões e uma faixa de segurança discreta no mapa. Nova verificação no Edge confirmou os dois temas, T1–T5 concluídas, a dependência T2 → T3 e o relatório com 153 eventos.
 

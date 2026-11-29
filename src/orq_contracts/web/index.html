@@ -13,27 +13,25 @@
     <div class="wrap brand">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>ORQ</span>
-      <button id="theme" class="theme" type="button" aria-pressed="false">Modo escuro</button>
     </div>
   </header>
 
   <main class="wrap workspace">
+    <aside class="sidebar" aria-label="Menu lateral">
+      <details class="settings">
+        <summary>Configurações</summary>
+        <div class="settings-controls">
+          <button id="theme" class="theme" type="button" aria-pressed="false">Modo escuro</button>
+        </div>
+      </details>
+    </aside>
     <section class="conversation" aria-labelledby="page-title">
       <header class="chat-header">
         <h1 id="page-title">Conversa com o ORQ</h1>
         <span class="mode">Simulação local</span>
       </header>
-      <p class="chat-intro" id="chat-help">Use <code>/simular</code> para rodar o exemplo T1–T5. As mensagens do ORQ registram o andamento do simulador. Texto livre e voz ainda estão indisponíveis.</p>
-      <div class="chat-stage">
-        <section class="topology" aria-labelledby="map-title">
-          <header class="map-header">
-            <h2 id="map-title">Mapa do workflow</h2>
-            <p id="progress" class="progress"></p>
-          </header>
-          <ol id="workflow-map" class="workflow-map"></ol>
-        </section>
-        <ol id="messages" class="messages" role="log" aria-label="Histórico da conversa"></ol>
-      </div>
+      <p class="chat-intro" id="chat-help">Experimente uma conversa em modo demonstração com <code>/simular</code>. O ORQ mostra avisos da simulação.</p>
+      <ol id="messages" class="messages" role="log" aria-label="Histórico da conversa"></ol>
       <form id="run-form" class="composer">
         <button id="suggest" class="suggest" type="button">Usar <code>/simular</code></button>
         <label for="message">Mensagem</label>
@@ -47,39 +45,6 @@
       <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>
     </section>
 
-    <aside class="dashboard" aria-label="Acompanhamento da execução simulada">
-      <section class="panel tasks" aria-labelledby="tasks-title">
-        <header class="panel-header">
-          <h2 id="tasks-title">Tarefas</h2>
-        </header>
-        <ol id="task-list" class="task-list"></ol>
-      </section>
-
-      <section class="panel result" aria-labelledby="result-title">
-        <header class="panel-header">
-          <h2 id="result-title">Resultado</h2>
-          <span id="run-status" class="state" role="status" data-tone="neutral">Pronto para executar</span>
-        </header>
-        <p id="result-empty" class="empty">O relatório final aparece aqui quando a execução for concluída.</p>
-        <dl id="run-meta" class="facts" hidden>
-          <div><dt>Execução</dt><dd id="run-id"></dd></div>
-          <div><dt>Eventos no journal</dt><dd id="journal-sequence"></dd></div>
-          <div id="run-verdict-row" hidden><dt>Avaliação do workflow</dt><dd id="run-verdict"></dd></div>
-          <div id="journal-digest-row" hidden><dt>SHA-256 do journal</dt><dd id="journal-digest" class="digest"></dd></div>
-        </dl>
-        <div id="artifact" class="artifact" hidden>
-          <div class="artifact-header">
-            <h3>Relatório final</h3>
-            <code id="output-id"></code>
-          </div>
-          <details id="report-details">
-            <summary>Ver JSON e SHA-256</summary>
-            <p id="artifact-digest" class="digest"></p>
-            <pre id="artifact-content" tabindex="0" aria-label="Conteúdo JSON do relatório"></pre>
-          </details>
-        </div>
-      </section>
-    </aside>
   </main>
 </body>
 </html>
