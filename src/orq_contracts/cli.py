@@ -22,8 +22,7 @@ from .experiment_7f import (
 )
 from .planner import FixedTemplatePlanner, PlanningError, plan_and_validate
 from .router import RoutingError, route_and_finalize
-from .runner import SequentialRunner
-from .simulated_executor import SimulationScript
+from .simulation_run import create_simulation, read_json as _read_json
 from .context import ContextError, materialize_knowledge_context
 from .memory_store import POSTGRES_BACKEND, MemoryStoreError, build_sync_plan, resolve_memory_config
 from .selection import select_knowledge
@@ -36,11 +35,6 @@ from .validator import (
     validate_workflow,
 )
 from .vault import VaultError, build_catalog_snapshot
-
-
-def _read_json(path: Path) -> Any:
-    with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
 
 
 def _json_bytes(document: Any) -> bytes:
@@ -135,6 +129,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     sync_db.add_argument("--root", type=Path, required=True)
     sync_db.add_argument("--catalog", type=Path, required=True)
+
+    web = subparsers.add_parser("web", help="abre a interface local de simulação")
+    web.add_argument("--port", type=int, default=8765, help="porta local (0 escolhe uma livre)")
 
     run = subparsers.add_parser("run", help="executa um workflow local")
     run_commands = run.add_subparsers(dest="run_command", required=True)
@@ -404,14 +401,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(canonicalize(record).decode("utf-8"))
             return 0
 
+        if arguments.command == "web":
+            from .web_demo import serve
+
+            serve(arguments.port)
+            return 0
+
         if arguments.command == "run":
-            document = _read_json(arguments.script)
-            script = SimulationScript(document, expected_digest=canonical_digest(document))
-            with SequentialRunner.create(arguments.store_root, workflow=_read_json(arguments.workflow),
-                    request=_read_json(arguments.request), catalog=_read_json(arguments.catalog),
-                    policy=_read_json(arguments.policy), script=script,
-                    knowledge_catalog=_read_json(arguments.knowledge_catalog), vault_root=arguments.vault_root,
-                    clock=script.make_clock()) as runner:
+            with create_simulation(
+                arguments.store_root,
+                workflow=arguments.workflow, request=arguments.request, catalog=arguments.catalog,
+                policy=arguments.policy, script=arguments.script,
+                knowledge_catalog=arguments.knowledge_catalog, vault_root=arguments.vault_root,
+            ) as runner:
                 result = runner.run()
                 print(canonicalize({"state": result.state, "run_id": result.id,
                                     "journal_digest": runner.journal.final_digest}).decode("utf-8"))

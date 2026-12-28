@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ORQ · Conversa local</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ORQ</span>
+    </div>
+  </header>
+
+  <main class="wrap workspace">
+    <aside class="sidebar" aria-label="Menu lateral">
+      <details class="settings">
+        <summary>Configurações</summary>
+        <div class="settings-controls">
+          <button id="theme" class="theme" type="button" aria-pressed="false">Modo escuro</button>
+        </div>
+      </details>
+    </aside>
+    <section class="conversation" aria-label="Conversa com o ORQ">
+      <ol id="messages" class="messages" role="log" aria-label="Histórico da conversa" tabindex="0"></ol>
+      <form id="run-form" class="composer">
+        <div class="form-controls">
+          <input id="message" name="message" type="text" autocomplete="off" maxlength="500"
+                 aria-label="Mensagem" placeholder="Escreva uma mensagem" required>
+          <button id="execute" type="submit" disabled>Enviar</button>
+        </div>
+      </form>
+      <p id="notice" class="notice" role="alert" hidden></p>
+      <noscript><p class="empty">Ative o JavaScript para executar o workflow nesta página.</p></noscript>
+    </section>
+
+  </main>
+</body>
+</html>

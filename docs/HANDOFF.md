@@ -1,6 +1,6 @@
 # Retomada do projeto ORQ
 
-Atualizado em 2026-11-18. Este é um resumo operacional da conversa e do repositório, não uma transcrição integral do chat. Atualizar após cada entrega; em caso de divergência, conferir arquivos e histórico Git.
+Atualizado em 2026-11-28. Este é um resumo operacional da conversa e do repositório, não uma transcrição integral do chat. Atualizar após cada entrega; em caso de divergência, conferir arquivos e histórico Git.
 
 ## Leitura para retomar
 
@@ -15,6 +15,8 @@ O usuário pediu arquitetura antes de implementação: problema, alternativas, r
 Papéis previstos incluem orchestrator, software_architect, backend_engineer, frontend_engineer, researcher, tester, code_reviewer e security_reviewer. São responsabilidades, não processos permanentes nem vínculos fixos com modelos.
 
 ## Estado atual
+
+- **Interface local de simulação implementada na branch `claude/interface-local`.** `orq web` apresenta o fluxo T1–T5, acompanha snapshots das projeções após gravação do journal e abre o relatório JSON real produzido pelo simulado. A entrada de simulação é compartilhada com a CLI e reutiliza `WorkflowSpec`, o roteiro, os eventos do journal e o manifesto e artefato v0.1. HTML/CSS/JS sobre HTTP do Python evita empacotamento e dependências de um app desktop. O servidor fica em loopback, exige o Host e a origem esperados, aceita um workflow fixo e usa um store temporário por execução. Uma segunda solicitação simultânea recebe 409 e acompanha a mesma execução. Quatro testes focados passaram, incluindo repetição, origem inválida, journal e artefato. Próximo passo da interface é revisar esta fatia com o dono. [Como abrir](../README.md#interface-local-de-simulação).
 
 - **Implementação automatizada da Fase 8 (`8A`–`8E`) concluída (branch `claude/fase8-8e`, pronta para PR na `dev` e PR de marco `dev -> main`):** criado `schemas/v0.1/calibration-report.schema.json` + validador semântico, publicados rubrica e corpus iniciais balanceados de 24 itens em `fixtures/v0.1/calibration/` (`curation_status: "draft_pending_owner_review"`, `calibrated_from_pilot: false`), implementado `orq_contracts.calibration` (`run_calibration` com $\text{CFPR}$, $\kappa$ de Cohen, $\alpha_{\text{ord}}$ de Krippendorff, $\tau_b$ de Kendall, $\text{MAD}_{\text{inter}}$, matriz 4×4 e teste de Wilcoxon de $\Delta_{\text{self}}$, além de `run_post_hoc_rubric_audit` estritamente somente leitura sem tocar em `<store_root>/runs/<run_id>`), adicionados `orq calibrate evaluator`, `orq audit rubric` e extensão de `orq validate` em `cli.py`, e verificados `R22`–`R25` em `tests/test_phase8_calibration.py`.
 - **Incrementos 8A–8D concluídos e mergeados na `dev` (PRs #28, #29, #30 e #31 verdes no CI Python 3.12/3.13 com Postgres 16):** contratos fechados (`8A`), isolamento anti-injeção e seletor cross-family/vendor (`8B`), `RubricModelEvaluator` sobre os 4 adaptadores read-only (`8C`), e `CompositeEvaluator` + `SequentialRunner` com `TK19→TK22`/`TK21` e RLS normativo `R16` no Postgres 16 (`8D`).
@@ -79,6 +81,14 @@ Papéis previstos incluem orchestrator, software_architect, backend_engineer, fr
 - Publicações anteriores confirmadas em main. Sempre conferir o remoto novamente ao retomar.
 
 ## Próximo passo concreto
+
+A prévia atual é um chat com configurações laterais. A demonstração informa início e conclusão em linguagem comum. O runner e a CLI continuam oferecendo as verificações técnicas. A revisão do dono deve focar na experiência da conversa.
+
+O comando `/simular` usa a mesma API do exemplo fixo e o histórico fica na sessão da aba. Para conversa livre, falta ligar mensagens a uma sessão persistente e admitir planos derivados de texto no gate de validação do `WorkflowSpec`. O despacho real depende de admitir os adaptadores após os checks V01–V12 e ligar o executor admitido ao caminho da interface. Voz depende de captura, transcrição e síntese integradas à sessão.
+
+O tema escuro passou a usar preto e cinzas neutros, com azul na ação, verde nas conclusões e uma faixa de segurança discreta no mapa. Nova verificação no Edge confirmou os dois temas, T1–T5 concluídas, a dependência T2 → T3 e o relatório com 153 eventos.
+
+Revisar o protótipo com o dono. O Edge confirmou os dois temas, a preferência após recarregar, o mapa com dependências do workflow e cinco tarefas concluídas, com dois vereditos em T3 e 153 eventos no journal. A primeira suíte integral no worktree teve 1708 aprovados e 72 ignorados. Um teste falhou também no teardown ao rejeitar caminhos temporários sob `.codex`.
 
 A especificação da Fase 6 foi aceita em 2026-11-10 ([ADR 0007](adr/0007-phase-6-runner-and-simulated-executor.md), "Decisões do dono"; o dono delegou o aceite ao Claude).
 
